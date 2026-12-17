@@ -112,7 +112,7 @@ function simulateFrame(now){
  phase=(phase+dt*frequency*Math.PI*2)%(Math.PI*2);modulation=(modulation+dt*.4)%(Math.PI*2);
  // Noise slider creates a peak-to-peak ADC target (0..600). Sensitivity does not
  // change the detector; it only controls the dashboard percentage full-scale.
- const targetADC=Number(noise.value)*6;
+ const targetADC=Number(noise.value)*4;
  const envelope=targetADC*(.90+.10*(.5+.5*Math.sin(modulation)));
  const attack=targetADC>filtered,tc=attack?ATTACK_MS:RELEASE_MS;
  filtered+=(envelope-filtered)*(elapsed/(tc+elapsed));
@@ -160,7 +160,7 @@ $('reset').onclick=()=>{
 $('audio').onclick=async()=>{if(await audioReady()){$('audio').textContent='AUDIO ENABLED';setAudioStatus('Browser audio enabled')}};
 $('test').onclick=async()=>{
  if(alarmLatched&&!buzzerMuted){setAudioStatus('Alarm buzzer is already active.');return}
- if(await audioReady()){await startBuzzer();setAudioStatus('Buzzer test playing');clearTimeout(testTimer);testTimer=setTimeout(()=>{if(!alarmLatched){stopBuzzer();setAudioStatus('Buzzer test completed')}},1800)}
+ if(await audioReady()){await startBuzzer();setAudioStatus('Buzzer test playing');clearTimeout(testTimer);testTimer=setTimeout(()=>{if(!alarmLatched||buzzerMuted){stopBuzzer();setAudioStatus('Buzzer test completed')}},1800)}
 };
 $('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){setAudioStatus('Full screen is unavailable in this browser')}};
 [1,2,3,4,5,6,7].forEach(value=>{const b=document.createElement('button');b.textContent=value+'×';b.className=value===speed?'active':'';b.onclick=()=>{speed=value;document.querySelectorAll('#speeds button').forEach(x=>x.classList.toggle('active',x===b));$('speedLabel').textContent='Selected: '+speed+'× · virtual timers accelerated; signal filter remains real-time.'};$('speeds').append(b)});
