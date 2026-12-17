@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050609">
+<title>Silent Classroom Simulation | Apokolips</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+<nav><b>APOKOLIPS / MY PROJECTS</b><span>OFFLINE BROWSER SIMULATION</span></nav>
+<header><p class="eyebrow">PROJECT 008A · SCI</p><h1>Silent Classroom <em>Simulation</em></h1><p class="lead">A browser-only virtual model of the MAX4466 classroom noise indicator. No Arduino or physical microphone is required.</p></header>
+<div class="toolbar"><button id="audio">ENABLE AUDIO</button><button id="fullscreen">FULL SCREEN</button><button id="test">TEST BUZZER</button><span id="audioStatus">Audio disabled</span></div>
+<section class="grid">
+<article class="panel">
+<div class="head"><div><small>01 / INPUT</small><h2>Acoustic signal</h2></div><span class="tag">VIRTUAL MAX4466</span></div>
+<canvas id="wave" aria-label="Live virtual microphone waveform"></canvas>
+<div class="legend"><span>— Input waveform</span><span class="threshold-key">— ADC threshold</span></div>
+<div class="control"><label for="noise">SIMULATED CLASSROOM SOUND <output id="noiseValue">10%</output></label><input id="noise" type="range" min="0" max="100" value="10"></div>
+<div class="control"><label for="sensitivity">INPUT FULL-SCALE RANGE <output id="sensitivityValue">250 ADC</output></label><input id="sensitivity" type="range" min="80" max="700" step="10" value="250"></div>
+<div class="control"><label for="mode">THRESHOLD MODE</label><select id="mode"><option value="web">Website adjustable</option><option value="fixed">Fixed firmware threshold (50 ADC)</option></select></div>
+<div class="control"><label for="threshold">ARDUINO ADC THRESHOLD <output id="thresholdValue">50 ADC</output></label><input id="threshold" type="range" min="1" max="500" value="50"></div>
+<div class="buttons"><button id="calibrate">CALIBRATE QUIET ROOM</button><button id="silence" disabled>SILENCE ALERT</button></div>
+<p id="calibrationStatus" class="muted">Calibration not set.</p>
+<div class="buttons"><button id="quiet">QUIET ROOM</button><button id="loud">HIGH NOISE</button><button id="reset">RESET SYSTEM</button></div>
+<div class="speed"><b>SIMULATION SPEED</b><div id="speeds"></div><p id="speedLabel">Selected: 1×</p></div>
+</article>
+<aside class="panel">
+<div class="head"><div><small>02 / OUTPUT</small><h2>System telemetry</h2></div></div>
+<div class="metrics">
+<div><small>SOUND LEVEL</small><strong id="sound">10%</strong></div><div><small>ESTIMATED dB</small><strong id="db">—</strong></div>
+<div><small>CALIBRATED BASELINE</small><strong id="baseline">NOT SET</strong></div><div><small>ACTIVE THRESHOLD</small><strong id="activeThreshold">50 ADC</strong></div>
+<div><small>BINARY STATE</small><strong id="state">STATE,0</strong></div><div><small>WARNING TIMER</small><strong id="timer">00:00</strong></div>
+<div><small>AUTO-OFF COUNTDOWN</small><strong id="countdown">—</strong></div><div><small>FILTERED ADC</small><strong id="adc">25</strong></div>
+</div>
+<div class="progress"><i id="progress"></i></div><div id="status" class="status">NORMAL — Sound is below the active threshold.</div>
+<div class="indicators">
+<div><i id="green" class="led on"></i>Green LED <b id="greenText">ON</b></div>
+<div><i id="yellow" class="led"></i>Yellow LED <b id="yellowText">OFF</b></div>
+<div><i id="red" class="led"></i>Red LED <b id="redText">OFF</b></div>
+<div><i id="buzzer" class="led"></i>Buzzer <b id="buzzerText">OFF</b></div>
+</div>
+<p class="muted">Filter: 70 ms attack / 650 ms release · 6 ADC hysteresis · 1.5 s quiet grace · 5 min warning qualification · 5 min alert auto-off.</p>
+</aside>
+</section>
+<footer>SCI / SIM-01 <span>APOKOLIPS · IDEAS BECOME SOMETHING REAL.</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
